@@ -18,7 +18,7 @@ jobs:
       issue: ${{ steps.check.outputs.issue }}
       base_path: ${{ steps.check.outputs.base_path }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v6
 
       - id: check
         name: Check if this is a deployment PR
@@ -45,7 +45,7 @@ jobs:
     if: needs.check-deployment-pr.outputs.is_deployment == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v6
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v2
