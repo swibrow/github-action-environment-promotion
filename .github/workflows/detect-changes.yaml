@@ -233,7 +233,7 @@ jobs:
 
       - name: Create tags and tracking issues
         id: create_tags
-        uses: actions/github-script@v6
+        uses: actions/github-script@v9
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |

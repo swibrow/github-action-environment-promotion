@@ -93,7 +93,7 @@ jobs:
           terraform apply -var-file=environments/${{ needs.check-deployment-pr.outputs.environment }}/terraform.tfvars -auto-approve
 
       - name: Update tracking issue
-        uses: actions/github-script@v6
+        uses: actions/github-script@v9
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
@@ -153,7 +153,7 @@ jobs:
           fetch-depth: 0
 
       - name: Create PR for next environment
-        uses: actions/github-script@v6
+        uses: actions/github-script@v9
         with:
           script: |
             const stack = '${{ needs.check-deployment-pr.outputs.stack }}';
