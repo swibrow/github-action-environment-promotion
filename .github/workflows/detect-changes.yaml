@@ -31,7 +31,7 @@ jobs:
       environments: ${{ steps.config.outputs.environments }}
       base_path: ${{ steps.config.outputs.base_path }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - id: config
         name: Load repository configuration
@@ -58,7 +58,7 @@ jobs:
       changed_stacks: ${{ steps.detect.outputs.changed_stacks }}
       has_changes: ${{ steps.detect.outputs.has_changes }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
 
       - name: Create dynamic path filter
         id: create_filter
@@ -161,7 +161,7 @@ jobs:
     if: ${{ needs.detect-changes.outputs.has_changes == 'true' && fromJSON(needs.parse-pr-environments.outputs.selected_environments)[0] != null }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
